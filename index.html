@@ -116,7 +116,9 @@
                             <ul class="card-list">
                                 <li>职务：国防特请中队护旗手 · 学习委员</li>
                             </ul>
-                            <p class="card-text">具备良好的沟通表达与团队协作能力，擅长需求沟通，可快速理解业务场景；熟悉 RAG 技术，能够基于业务需求搭建垂直领域知识库。拥有目标检测、医学影像分割、AI 智能体、半自动标注工具等多个项目实战经验，可利用 AI 编程工具辅助开发、调试代码，具备较强自学能力与工程落地意识，对待任务严谨负责。</p>
+                            <p class="card-text">具备良好的沟通表达与团队协作能力，擅长需求沟通，可快速理解业务场景；熟悉 RAG
+                                技术，能够基于业务需求搭建垂直领域知识库。拥有目标检测、医学影像分割、AI 智能体、半自动标注工具等多个项目实战经验，可利用 AI
+                                编程工具辅助开发、调试代码，具备较强自学能力与工程落地意识，对待任务严谨负责。</p>
                         </div>
                     </div>
                 </div>
@@ -131,9 +133,36 @@
                     </div>
                     <div class="proj-grid">
                         <article class="glass-card proj-card reveal">
+                            <h3>YOLO 货车自动装料分割系统（四川进取科技有限公司）</h3>
+                            <p class="card-tag">实例分割+视觉闭环控制任务</p>
+                            <p class="card-text">针对砂石厂货车货斗自动化装料场景，使用 YOLO 分割模型区分货斗内壁与沙石料堆，通过料堆上沿轮廓和货斗基准高度判定满料状态，控制下料漏斗分段后移，实现整车货斗稳定自动装填，替代人工观察手动移料。</p>
+                            <p class="card-tech">Python · PyTorch · OpenCV · NumPy · YOLO Segmentation · 形态学处理 · 轮廓拟合 · 状态机控制</p>
+                            <ul class="card-list">
+                                <li>采集现场多光照、不同堆料形态图像，完成货斗、沙石料堆分割标注，基于 YOLO 分割预训练模型微调，优化小面积堆料分割效果</li>
+                                <li>对输出掩码进行腐蚀、膨胀形态学滤波消除噪点，拟合料堆上边缘轮廓线，与预先标定的货斗内壁高度基准做比对，完成满料判定</li>
+                                <li>实现有限状态机调度：持续下料等待堆满 → 满料触发位移信号，漏斗匀速后移固定步长 → 循环装填直至货斗尾部，输出控制信号对接执行机构</li>
+                                <li>增加阈值缓冲、异常掩码过滤逻辑，降低扬尘、阴影、砂石飞溅带来的误判，完成多组现场工况测试，验证算法鲁棒性</li>
+                            </ul>
+                        </article>
+                        <article class="glass-card proj-card reveal">
+                            <h3>YOLO 苹果智能分选视觉系统</h3>
+                            <p class="card-tag">实例分割 · 果品分级检测任务</p>
+                            <p class="card-text">面向苹果种植基地自动化分选产线，替代人工完成果体规格分级与果面缺陷检测，自动识别苹果大小、斑点、病斑、磕碰伤及虫眼，依据分级标准判定果品等级，驱动分拣机构自动分选。</p>
+                            <p class="card-tech">Python · PyTorch · OpenCV · NumPy · YOLO Segmentation · 形态学处理 · 轮廓提取 · 尺寸标定 · 产线通信</p>
+                            <ul class="card-list">
+                                <li>搭建环形无影光源视觉采集工位，采集多光照、不同成熟度、好坏对照样本图像，完成苹果本体与多类缺陷区域分割标注，基于 YOLO 分割预训练模型微调训练</li>
+                                <li>通过标定板完成像素到实际尺寸（mm）换算，利用分割掩码计算苹果等效横径、缺陷总面积、单块最大缺陷尺寸及缺陷分布位置</li>
+                                <li>对分割掩码做腐蚀膨胀形态学滤波与噪点过滤，区分泥土污渍、果面反光与真实病害斑点；设计分级规则引擎，结合规格与缺陷阈值输出果品等级</li>
+                                <li>增加多帧结果校验、粘连果异常分流逻辑，降低反光、阴影、灰尘飞溅带来的误判；经通信接口对接产线 PLC，控制分拣执行机构按等级分料</li>
+                            </ul>
+                            <p class="card-org">承担单位：越西县农业和文化旅游投资有限责任公司</p>
+                            <p class="card-fund">国家重点研发计划项目</p>
+                        </article>
+                        <article class="glass-card proj-card reveal">
                             <h3>ChatAgentBI</h3>
                             <p class="card-tag">Agent 开发</p>
-                            <p class="card-text">基于 LangChain 的 AI 智能体框架。针对传统大模型无法联动外部业务、无法自主执行闭环任务的痛点，整合数据库查询、邮件推送等业务工具，实现 AI 自主思考、调用工具、完成业务闭环的智能交互能力。</p>
+                            <p class="card-text">基于 LangChain 的 AI
+                                智能体框架。针对传统大模型无法联动外部业务、无法自主执行闭环任务的痛点，整合数据库查询、邮件推送等业务工具，实现 AI 自主思考、调用工具、完成业务闭环的智能交互能力。</p>
                             <p class="card-tech">Python · LangChain · FastAPI · Pydantic · MySQL · python-dotenv</p>
                             <ul class="card-list">
                                 <li>主导三层解耦架构搭建（模型层 / 数据模型层 / 工具层），大模型线程安全单例封装，双重检查锁优化模型加载</li>
@@ -143,6 +172,7 @@
                                 <li>标准化功能扩展范式，新增业务工具无需改动核心框架代码</li>
                             </ul>
                         </article>
+                        <!-- 隐藏的项目(需要时取消注释即可恢复):
                         <article class="glass-card proj-card reveal">
                             <h3>YOLOv5 课堂行为检测</h3>
                             <p class="card-tag">检测任务</p>
@@ -154,6 +184,7 @@
                                 <li>与 6 名同学合作完成，负责算法开发与实验验证，通过结题答辩</li>
                             </ul>
                         </article>
+                        -->
                         <article class="glass-card proj-card reveal">
                             <h3>肺部 CT 结节检测系统</h3>
                             <p class="card-tag">分割任务</p>
@@ -169,7 +200,8 @@
                         <article class="glass-card proj-card reveal">
                             <h3>AutoLabel</h3>
                             <p class="card-tag">自动标注</p>
-                            <p class="card-text">基于主动学习与伪标签的迭代自动标注工具，面向目标检测 / 实例分割，利用小规模标注数据训练种子模型，结合伪标签 + 置信度分桶主动学习策略，大幅减少人工标注工作量。</p>
+                            <p class="card-text">基于主动学习与伪标签的迭代自动标注工具，面向目标检测 / 实例分割，利用小规模标注数据训练种子模型，结合伪标签 +
+                                置信度分桶主动学习策略，大幅减少人工标注工作量。</p>
                             <p class="card-tech">Python · Ultralytics (YOLOv8) · OpenCV · NumPy</p>
                             <ul class="card-list">
                                 <li>置信度分桶采样策略，优先筛选中等置信度高价值样本人工修正，显著降低标注成本</li>

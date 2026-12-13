@@ -592,6 +592,24 @@ nav {
     font-size: 0.85rem;
 }
 
+.card-org {
+    margin-top: 1em;
+    color: #cfcfcf;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.card-fund {
+    display: inline-block;
+    margin-top: 0.5em;
+    padding: 0.3em 0.8em;
+    border: 1px solid rgba(232, 217, 168, 0.45);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: #e8d9a8;
+}
+
 .about-grid,
 .proj-grid,
 .honor-grid {
